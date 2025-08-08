@@ -17,13 +17,13 @@
 	std::ofstream ref_prob_file;
 	std::ifstream atom_index_file;
  
-	double  k_b, T, E, E_factor, P_factor, dE_factor_orig, dE_factor, old_E_factor, E_min, E_max, binwidth, max_dE,
+	double  k_b, T, E, E_factor, P_factor, dE_factor_orig, dE_factor, old_E_factor, E_min, E_max, binwidth, max_dE, max_dE_ref_prob,
 		E_mean_equil, E_sigma_equil, E_norm_equil,
 		zeta_S_ref, zeta_S_ref_shift, Delta_s,
        		E_mean_incr_percentage, E_sigma_incr_percentage, E_norm_incr_percentage, 
 		sigma_shift_parameter, min_prob_weight, max_prob_weight;
 
-	int mpi_total, mpi_id, output_steps, equil_steps, zeta_equil_steps, total_steps, tau, m, 
+	int mpi_total, mpi_id, output_steps, equil_steps, zeta_equil_steps, total_steps, tau, m, skip_count,
 	    TOTAL_ATOMS, tau_equil, bins, sigma_shift_parameter_steps, restart_from_step;
 
 	bool debug, restart;

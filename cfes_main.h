@@ -23,7 +23,7 @@ bool cfes_main(int& step, bool& cfes_equil, double& zeta_S, int& E_id){
 	dE_factor = dE_factor_orig;
 
 	//Fluctuation prevention step.......................
-	if(sqrt(dE_factor_orig*dE_factor_orig) > (max_dE*TOTAL_ATOMS*k_b*T)){
+	if(sqrt(dE_factor_orig*dE_factor_orig) > (max_dE*(double)TOTAL_ATOMS*k_b*T)){
 	if(cfes_equil){
 	dE_factor = (dE_factor_orig/sqrt(dE_factor_orig*dE_factor_orig))*max_dE*TOTAL_ATOMS*k_b*T;	
 	if((m > 0) && (debug) && (mpi_id == 0))

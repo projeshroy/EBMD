@@ -18,10 +18,12 @@ void get_inputs(){
 	restart = true;
 	input_file >> read_string >> probability_input_file_address;
 	input_file >> read_string >> restart_from_step;
+	input_file >> read_string >> skip_count;
 	}
 	else {
 	restart = false;
 	restart_from_step = 0;
+	skip_count = 0;
 	}
 
 	input_file >> read_string >> atom_index_file_address;
@@ -85,8 +87,10 @@ void get_inputs(){
 	input_file >> read_string >> E_norm_incr_percentage;
 	input_file >> read_string >> sigma_shift_parameter; 
 	}
-	if(mode == std::string("constant"))
+	if(mode == std::string("constant_gaussian"))
 	input_file >> read_string >> sigma_shift_parameter; 
+	if(mode == std::string("constant_relative"))
+	input_file >> read_string >> max_dE_ref_prob;
 	if(mode == std::string("file")){//Always use file mode for restart !
 	input_file >> read_string >> ref_prob_input_file_address;
 	std::ifstream ref_prob_input_file(ref_prob_input_file_address.c_str());
@@ -127,6 +131,7 @@ void get_inputs(){
 	std::cout << " debug 	    	"  << debug 		<< std::endl;
 	if(restart)
 	std::cout << " Restart step 	"  << restart_from_step << std::endl;
+	std::cout << " skip_count 	"  << skip_count	<< std::endl;
 	std::cout << " TOTAL_ATOMS  	"  << TOTAL_ATOMS	<< std::endl;
 	std::cout << " total_steps  	"  << total_steps   	<< std::endl;
 	std::cout << " equil_steps  	"  << equil_steps   	<< std::endl;
@@ -154,7 +159,8 @@ void get_inputs(){
 	std::cout << " E_norm_incr_percentage  "  << E_norm_incr_percentage  << std::endl;
 	std::cout << " sigma_shift_parameter   "  << sigma_shift_parameter   << std::endl;
 	}
-
-	if((mode == std::string("constant")) && (mpi_id == 0))
+	if((mode == std::string("constant_gaussian")) && (mpi_id == 0))
 	std::cout << " sigma_shift_parameter   "  << sigma_shift_parameter   << std::endl;
+	if((mode == std::string("constant_relative")) && (mpi_id == 0))
+	std::cout << " max_dE_ref_prob         "  << max_dE_ref_prob   	     << std::endl;
 }

@@ -89,10 +89,10 @@ int main(int argc, char **argv)
 	lmp->input->one("run 0");
 
 	if((!restart) && (mpi_id == 0)){
-	e_factor_file << "# 1.Step  2.Energy  3.P_factor  4.E_factor  5.E_factor/(k_b*T)  6.dE_factor_orig   7.dE_factor " << std::endl;
+	e_factor_file << "# 1.Step  2.Energy  3.P_factor  4.E_factor  5.E_factor/(k_b*T)  6.dE_factor_orig   7.dE_factor  8.skip_count" << std::endl;
 	e_factor_bath_file << "# 1.Step  2.Delta_s  3.C_Q  4.zeta_S " << std::endl;
 	}
-
+	
 	//==================================================
 	//Main loop
 	//==================================================
@@ -137,6 +137,8 @@ int main(int argc, char **argv)
 		double zeta_S = entropy_bath(step, zeta_S_ref, zeta_S_ref_shift, tau);
 		bool cfes_equil = false;
 		bool skip = cfes_main(step, cfes_equil, zeta_S, E_id);
+		if(skip)
+		skip_count++;
 
 		//==================================================
 		//Update force
@@ -165,9 +167,11 @@ int main(int argc, char **argv)
 				throw std::runtime_error(std::string("CFES simulation failed!"));
 				}
 				}
+
 				old_xyz(id, d) = xyz[id][d];
 			}
-		}	
+		}
+
 		//==================================================
 		//Output
 		//==================================================
@@ -178,7 +182,8 @@ int main(int argc, char **argv)
 		e_factor_file << std::setprecision(8) 
 			      << step << "  " << E << "  " << P_factor << "  " 
 			      << E_factor << "  " << E_factor/(k_b*T) << "  " 
-			      << dE_factor_orig << "  " << dE_factor << std::endl;
+			      << dE_factor_orig << "  " << dE_factor << "  "
+			      << skip_count << std::endl;
 
 		e_factor_bath_file << std::setprecision(8) 
 				   << step << "  " << Delta_s << "  " 

@@ -63,7 +63,7 @@ void get_ref_probs(){
 	//Mode == Constant
 	//==================================================
 
-	if(mode == std::string("constant")){
+	if(mode == std::string("constant_gaussian")){
 	double P_shift = E_norm_equil*exp(-pow(((sigma_shift_parameter*E_sigma_equil)/(sqrt(2.0)*E_sigma_equil)), 2));
 	if(mpi_id == 0)
 	std::cout << " P_shift " << P_shift << std::endl;
@@ -71,6 +71,12 @@ void get_ref_probs(){
 	for(int i = 0; i < bins; i++){
 		E_Prob_ref[i] = P_shift;
 		if(mpi_id == 0)	
+		ref_prob_file << E_bins[i] << "   " << E_Prob_ref[i] << std::endl;
+	}
+	}
+	if(mode == std::string("constant_relative")){
+	for(int i = 0; i < bins; i++){
+		E_Prob_ref[i] = E_Prob_equil.maxCoeff()*pow((((double)m*zeta_S_ref)/(1-exp(-max_dE_ref_prob))), (1.0/((double)m-1.0)));	
 		ref_prob_file << E_bins[i] << "   " << E_Prob_ref[i] << std::endl;
 	}
 	}
