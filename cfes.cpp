@@ -63,7 +63,7 @@ int main(int argc, char **argv)
 
 	entropy_bath_initialize(zeta_S_ref, zeta_S_ref_shift);
 	if((debug) && (mpi_id == 0))
-	std::cout << " Initial Delta_s " << get_Delta_s() << " zeta_S " << zeta_S_ref << std::endl;
+	std::cout << " Initial Delta_s " << get_Delta_s() << " C_Q " << get_C_Q() << " zeta_S " << zeta_S_ref << std::endl;
 
 	//==================================================
 	//CFES
